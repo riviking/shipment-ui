@@ -10,11 +10,16 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.enums import TA_CENTER
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak, Image as RLImage
 from pathlib import Path
+import shutil
 
 OUT_DIR = Path(r"C:\Users\LENOVO\Desktop\sem 6 now\BECS 32263 - Full-stack Software Development\MY LABS\shipment-ui")
 SCREENSHOT_DIR = OUT_DIR / "screenshots"
 DOCX_PATH = OUT_DIR / "Lab12_Shipment_Management_Report_Template.docx"
 PDF_PATH = OUT_DIR / "Lab12_Shipment_Management_Report_Template.pdf"
+DESKTOP_PDF_PATH = Path(r"C:\Users\LENOVO\Desktop\Lab12_Shipment_Management_Report.pdf")
+STUDENT_NAME = "B.A.D.R.Osada"
+INDEX_NUMBER = "EC/2022/050"
+SUBMISSION_DATE = "2026/12/23"
 
 SCREENSHOTS = [
     ("Screenshot 01", "Spring Boot API running; GET /api/shipments displays three sample shipments."),
@@ -150,10 +155,10 @@ def create_docx():
     cover = doc.add_table(rows=6, cols=2)
     cover.style = "Table Grid"
     cover_data = [
-        ("Student Name", "________________________________"),
-        ("Index Number", "________________________________"),
+        ("Student Name", STUDENT_NAME),
+        ("Index Number", INDEX_NUMBER),
         ("Academic Year", "2024/2025 - Semester II"),
-        ("Submission Date", "________________"),
+        ("Submission Date", SUBMISSION_DATE),
         ("Frontend Repository", "https://github.com/riviking/shipment-ui"),
         ("Backend Repository", "https://github.com/riviking/shipment-api"),
     ]
@@ -282,10 +287,10 @@ def create_pdf():
         Spacer(1, 30),
     ]
     cover_data = [
-        ["Student Name", "________________________________"],
-        ["Index Number", "________________________________"],
+        ["Student Name", STUDENT_NAME],
+        ["Index Number", INDEX_NUMBER],
         ["Academic Year", "2024/2025 - Semester II"],
-        ["Submission Date", "________________"],
+        ["Submission Date", SUBMISSION_DATE],
         ["Frontend Repository", "https://github.com/riviking/shipment-ui"],
         ["Backend Repository", "https://github.com/riviking/shipment-api"],
     ]
@@ -392,5 +397,6 @@ if __name__ == "__main__":
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     create_docx()
     create_pdf()
+    shutil.copy2(PDF_PATH, DESKTOP_PDF_PATH)
     print(DOCX_PATH)
     print(PDF_PATH)
